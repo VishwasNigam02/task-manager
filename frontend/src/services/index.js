@@ -1,7 +1,7 @@
 import axios from "axios";
 
-// Locally this is http://localhost:8082. On Netlify, set REACT_APP_API_URL to the Render URL.
-export const API_URL = process.env.REACT_APP_API_URL || "http://localhost:8082";
+// Deployed backend on Render. For local dev, set REACT_APP_API_URL=http://localhost:8082 in frontend/.env.
+export const API_URL = process.env.REACT_APP_API_URL || "https://task-manager-tvyb.onrender.com";
 
 const api = axios.create({ baseURL: `${API_URL}/tasks` });
 
