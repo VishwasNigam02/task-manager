@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: task-manager-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Render asks for this value when the Blueprint is created; it is never stored in the repo.
+      # Use your Atlas URI with /task-manager before the "?".
+      - key: MONGODB_URL
+        sync: false
+    # PORT is not set: Render provides it and backend/config/config.js reads it.

@@ -1,0 +1,13 @@
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "build"   # relative to base, i.e. frontend/build
+
+# REACT_APP_API_URL is set in the Netlify UI (Site configuration > Environment variables)
+# to the Render URL, without a trailing slash.
+
+# Send every route to index.html so React handles it.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
